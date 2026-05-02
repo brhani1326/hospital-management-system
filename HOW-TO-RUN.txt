@@ -1,0 +1,103 @@
+==============================================================
+  HOSPITAL MANAGEMENT SYSTEM — HOW TO RUN
+  VTU 8th Sem Internship Project
+==============================================================
+
+TECH STACK
+----------
+Frontend : React.js 18 (runs on localhost:3000)
+Backend  : Spring Boot 3.2 + Java 17 (runs on localhost:8080)
+Database : MySQL 8.0
+Auth     : JWT + Spring Security
+
+==============================================================
+STEP 1 — ONE-TIME SETUP: Set Your MySQL Password
+==============================================================
+
+Open this file in VS Code:
+  backend/src/main/resources/application.properties
+
+Find this line:
+  spring.datasource.password=root
+
+Change "root" to YOUR actual MySQL password.
+(If you didn't set a password during MySQL install, leave it as root)
+
+==============================================================
+STEP 2 — Install VS Code Extensions (one time only)
+==============================================================
+
+In VS Code, install these two extensions:
+  1. "Extension Pack for Java"  (by Microsoft)
+  2. "Spring Boot Dashboard"    (by VMware)
+
+After installing, restart VS Code.
+
+==============================================================
+STEP 3 — Run the Backend (do this FIRST)
+==============================================================
+
+Option A — Using Spring Boot Dashboard (easiest):
+  1. Open the "backend" folder in VS Code
+  2. Click the Spring Boot Dashboard icon in the left sidebar
+  3. Click the ▶ (play) button next to HospitalManagementApplication
+  4. Wait until you see "Started HospitalManagementApplication" in the terminal
+
+Option B — Using terminal:
+  cd backend
+  mvn spring-boot:run
+
+✅ Backend is ready when terminal shows:
+   "Started HospitalManagementApplication on port 8080"
+
+The database tables are created automatically. No SQL needed.
+
+==============================================================
+STEP 4 — Run the Frontend (open a NEW terminal)
+==============================================================
+
+  cd frontend
+  npm install       ← Run this only the FIRST time
+  npm start
+
+✅ Browser opens automatically at: http://localhost:3000
+
+==============================================================
+STEP 5 — Login
+==============================================================
+
+Admin login:
+  Username: admin
+  Password: admin123
+
+Doctor login:
+  Username: doctor1
+  Password: doctor123
+
+==============================================================
+MODULES
+==============================================================
+
+Dashboard    → Shows counts of patients, doctors, appointments, bills
+Patients     → Add, Edit, Delete, Search patients
+Doctors      → Add, Edit, Delete, Search by specialization
+Appointments → Book appointment, mark Done/Cancelled, Delete
+Billing      → Generate bill, Mark as Paid, Revenue summary
+
+==============================================================
+IMPORTANT NOTES
+==============================================================
+
+1. Always start BACKEND first, then FRONTEND.
+   If frontend starts first, dropdowns will be empty.
+
+2. Both terminals must be running at the same time.
+   Don't close the backend terminal while using the app.
+
+3. MySQL must be running before you start the backend.
+   (MySQL usually starts automatically with Windows)
+
+4. npm install is needed only once per machine.
+   After that, just use npm start each time.
+
+==============================================================
